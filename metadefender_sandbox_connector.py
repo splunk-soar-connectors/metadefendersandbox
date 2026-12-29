@@ -51,7 +51,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
             None,
         )
 
@@ -91,7 +93,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -183,7 +187,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
         response_data = None
         try:
             while elapsed_time <= self._timeout:
-                response_status, response_data = self._make_rest_call(endpoint, action_result, headers=self._headers, method="get")
+                response_status, response_data = self._make_rest_call(
+                    endpoint, action_result, headers=self._headers, method="get"
+                )
                 poll_count += 1
                 self.save_progress(f"Polling attempt {poll_count}")
 
@@ -227,7 +233,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
 
             return action_result.set_status(phantom.APP_SUCCESS)
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, self._get_error_message_from_exception(e))
+            return action_result.set_status(
+                phantom.APP_ERROR, self._get_error_message_from_exception(e)
+            )
 
     def _handle_test_connectivity(self, param):
         """This function is used to handle the test connectivity action"""
@@ -250,7 +258,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return action_result.set_status(phantom.APP_ERROR)
 
         # Return success
-        self.save_progress(f"Test Connectivity Passed. \n{response['username']} API key has been set successfully.")
+        self.save_progress(
+            f"Test Connectivity Passed. \n{response['username']} API key has been set successfully."
+        )
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _handle_detonate_url(self, param):
@@ -281,13 +291,17 @@ class MetaDefenderSandboxConnector(BaseConnector):
 
             flow_id = response_data.get("flow_id", None)
             if not flow_id:
-                return action_result.set_status(phantom.APP_ERROR, "ERROR: The flow_id to be polled is missing")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "ERROR: The flow_id to be polled is missing"
+                )
 
             self.save_progress(f"Request flow_id: {flow_id}")
             return self._poll_result(action_result, flow_id)
         except Exception as e:
             self.save_progress(f"ERROR: Detonate URL failure: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: URL detonation failure: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: URL detonation failure: {e!r}"
+            )
 
     def _handle_detonate_file(self, param):
         """This function is used to submit a file for analysis on MetaDefender Sandbox"""
@@ -300,10 +314,14 @@ class MetaDefenderSandboxConnector(BaseConnector):
                 self.save_progress("The vault_id is missing")
                 return action_result.set_status(phantom.APP_ERROR, "The vault_id is missing")
 
-            _, _, file_info = ph_rules.vault_info(container_id=self.get_container_id(), vault_id=vault_id)
+            _, _, file_info = ph_rules.vault_info(
+                container_id=self.get_container_id(), vault_id=vault_id
+            )
             if not file_info:
                 self.save_progress("ERROR: Could not retrieve vault file")
-                return action_result.set_status(phantom.APP_ERROR, "ERROR: Could not retrieve vault file")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "ERROR: Could not retrieve vault file"
+                )
             file_info = next(iter(file_info))
             file_path = file_info["path"]
             file_name = file_info["name"]
@@ -335,13 +353,17 @@ class MetaDefenderSandboxConnector(BaseConnector):
             flow_id = response_data.get("flow_id", None)
             if not flow_id:
                 self.save_progress("ERROR: The flow_id to be polled is missing")
-                return action_result.set_status(phantom.APP_ERROR, "ERROR: The flow_id to be polled is missing")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "ERROR: The flow_id to be polled is missing"
+                )
 
             self.save_progress(f"Request flow_id: {flow_id}")
             return self._poll_result(action_result, flow_id)
         except Exception as e:
             self.save_progress(f"Detonate file failure: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: File detonation failure: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: File detonation failure: {e!r}"
+            )
 
     def _handle_search_terms(self, param):
         """This function is used to search between MetaDefender Sandbox reports"""
@@ -401,7 +423,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
                     )
                     if not response_status:
                         self.save_progress(f"ERROR: {response_data}")
-                        return action_result.set_status(phantom.APP_ERROR, f"ERROR: {response_data}")
+                        return action_result.set_status(
+                            phantom.APP_ERROR, f"ERROR: {response_data}"
+                        )
                     actual_items = response_data.get("items", [])
                     total_available_items = response_data.get("count", len(items))
                     items += actual_items
@@ -435,7 +459,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return action_result.set_status(phantom.APP_SUCCESS)
         except Exception as e:
             self.save_progress(f"Search terms query failure: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: Search terms query failure: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: Search terms query failure: {e!r}"
+            )
 
     def _handle_reputation(self, param, endpoint, request_params):
         """This function is used to get fast reputation about sha256, ip, domain or url"""
@@ -466,7 +492,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return action_result.set_status(phantom.APP_SUCCESS)
         except Exception as e:
             self.save_progress(f"Search terms query failure: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: Search terms query failure: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: Search terms query failure: {e!r}"
+            )
 
     def _handle_file_reputation(self, param):
         try:
@@ -478,7 +506,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return self._handle_reputation(param, endpoint, request_params)
         except Exception as e:
             self.save_progress(f"File reputation error: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: File reputation error: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: File reputation error: {e!r}"
+            )
 
     def _handle_ip_reputation(self, param):
         try:
@@ -502,7 +532,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return self._handle_reputation(param, endpoint, request_params)
         except Exception as e:
             self.save_progress(f"Domain reputation error: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: Domain reputation error: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: Domain reputation error: {e!r}"
+            )
 
     def _handle_url_reputation(self, param):
         try:
@@ -514,7 +546,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
             return self._handle_reputation(param, endpoint, request_params)
         except Exception as e:
             self.save_progress(f"URL reputation error: {e!r}")
-            return action_result.set_status(phantom.APP_ERROR, f"ERROR: URL reputation error: {e!r}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"ERROR: URL reputation error: {e!r}"
+            )
 
     def handle_action(self, param):
         action_list = {
@@ -563,12 +597,18 @@ class MetaDefenderSandboxConnector(BaseConnector):
         self._poll_interval = int(config.get("poll_interval"))
         self._timeout = int(config.get("timeout"))
 
-        if self._timeout < METADEFENDER_SANDBOX_TIMEOUT_MIN or self._timeout > METADEFENDER_SANDBOX_TIMEOUT_MAX:
+        if (
+            self._timeout < METADEFENDER_SANDBOX_TIMEOUT_MIN
+            or self._timeout > METADEFENDER_SANDBOX_TIMEOUT_MAX
+        ):
             self.save_progress(
                 f"ERROR: Detonate timeout must be an integer between {METADEFENDER_SANDBOX_TIMEOUT_MIN} and {METADEFENDER_SANDBOX_TIMEOUT_MAX}!"
             )
             return phantom.APP_ERROR
-        if self._poll_interval < METADEFENDER_SANDBOX_POLL_INTERVAL_MIN or self._poll_interval > METADEFENDER_SANDBOX_POLL_INTERVAL_MAX:
+        if (
+            self._poll_interval < METADEFENDER_SANDBOX_POLL_INTERVAL_MIN
+            or self._poll_interval > METADEFENDER_SANDBOX_POLL_INTERVAL_MAX
+        ):
             self.save_progress(
                 "ERROR: Poll interval must be an integer between"
                 f"{METADEFENDER_SANDBOX_POLL_INTERVAL_MIN} and {METADEFENDER_SANDBOX_POLL_INTERVAL_MAX}!"
@@ -592,7 +632,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
