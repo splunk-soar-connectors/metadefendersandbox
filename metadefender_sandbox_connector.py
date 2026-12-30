@@ -26,7 +26,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from metadefender_sandbox_consts import *
+import metadefender_sandbox_consts as consts
 
 
 class RetVal(tuple):
@@ -181,7 +181,9 @@ class MetaDefenderSandboxConnector(BaseConnector):
         ]
 
         filters_query = "&".join(filters)
-        endpoint = METADEFENDER_SANDBOX_ENDPOINT_SCAN_POLL.format(id=flow_id, filters=filters_query)
+        endpoint = consts.METADEFENDER_SANDBOX_ENDPOINT_SCAN_POLL.format(
+            id=flow_id, filters=filters_query
+        )
         poll_count = 0
         response_status = None
         response_data = None
@@ -246,7 +248,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
 
         ret_val, response = self._make_rest_call(
-            METADEFENDER_SANDBOX_ENDPOINT_USERINFO,
+            consts.METADEFENDER_SANDBOX_ENDPOINT_USERINFO,
             action_result,
             params=None,
             headers={"X-Api-Key": self._api_key},
@@ -278,7 +280,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
                 data["description"] = param.get("description", "")
 
             response_status, response_data = self._make_rest_call(
-                METADEFENDER_SANDBOX_ENDPOINT_SCAN_URL,
+                consts.METADEFENDER_SANDBOX_ENDPOINT_SCAN_URL,
                 action_result,
                 method="post",
                 data=data,
@@ -338,7 +340,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
                 data["description"] = param.get("description", "")
 
             response_status, response_data = self._make_rest_call(
-                METADEFENDER_SANDBOX_ENDPOINT_SCAN_FILE,
+                consts.METADEFENDER_SANDBOX_ENDPOINT_SCAN_FILE,
                 action_result,
                 method="post",
                 data=data,
@@ -397,7 +399,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
                     "page": int(page),
                 }
                 response_status, response_data = self._make_rest_call(
-                    METADEFENDER_SANDBOX_ENDPOINT_SERACH,
+                    consts.METADEFENDER_SANDBOX_ENDPOINT_SERACH,
                     action_result,
                     headers=self._headers,
                     method="get",
@@ -415,7 +417,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
                 continue_query = True
                 while continue_query:
                     response_status, response_data = self._make_rest_call(
-                        METADEFENDER_SANDBOX_ENDPOINT_SERACH,
+                        consts.METADEFENDER_SANDBOX_ENDPOINT_SERACH,
                         action_result,
                         headers=self._headers,
                         method="get",
@@ -500,7 +502,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
         try:
             self.save_progress(f"In action handler for: {self.get_action_identifier()}")
             action_result = self.add_action_result(ActionResult(dict(param)))
-            endpoint = f"{METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/hash"
+            endpoint = f"{consts.METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/hash"
             request_params = {"sha256": param.get("sha256", None)}
             self.debug_print(f"Endpoint call: {endpoint}")
             return self._handle_reputation(param, endpoint, request_params)
@@ -514,7 +516,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
         try:
             self.save_progress(f"In action handler for: {self.get_action_identifier()}")
             action_result = self.add_action_result(ActionResult(dict(param)))
-            endpoint = f"{METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/ip"
+            endpoint = f"{consts.METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/ip"
             request_params = {"ioc_value": param.get("ip")}
             self.debug_print(f"Endpoint call: {endpoint}")
             return self._handle_reputation(param, endpoint, request_params)
@@ -526,7 +528,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
         try:
             self.save_progress(f"In action handler for: {self.get_action_identifier()}")
             action_result = self.add_action_result(ActionResult(dict(param)))
-            endpoint = f"{METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/domain"
+            endpoint = f"{consts.METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/domain"
             request_params = {"ioc_value": param.get("domain")}
             self.debug_print(f"Endpoint call: {endpoint}")
             return self._handle_reputation(param, endpoint, request_params)
@@ -540,7 +542,7 @@ class MetaDefenderSandboxConnector(BaseConnector):
         try:
             self.save_progress(f"In action handler for: {self.get_action_identifier()}")
             action_result = self.add_action_result(ActionResult(dict(param)))
-            endpoint = f"{METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/url"
+            endpoint = f"{consts.METADEFENDER_SANDBOX_ENDPOINT_REPUTATION}/url"
             request_params = {"ioc_value": param.get("url")}
             self.debug_print(f"Endpoint call: {endpoint}")
             return self._handle_reputation(param, endpoint, request_params)
@@ -598,20 +600,20 @@ class MetaDefenderSandboxConnector(BaseConnector):
         self._timeout = int(config.get("timeout"))
 
         if (
-            self._timeout < METADEFENDER_SANDBOX_TIMEOUT_MIN
-            or self._timeout > METADEFENDER_SANDBOX_TIMEOUT_MAX
+            self._timeout < consts.METADEFENDER_SANDBOX_TIMEOUT_MIN
+            or self._timeout > consts.METADEFENDER_SANDBOX_TIMEOUT_MAX
         ):
             self.save_progress(
-                f"ERROR: Detonate timeout must be an integer between {METADEFENDER_SANDBOX_TIMEOUT_MIN} and {METADEFENDER_SANDBOX_TIMEOUT_MAX}!"
+                f"ERROR: Detonate timeout must be an integer between {consts.METADEFENDER_SANDBOX_TIMEOUT_MIN} and {consts.METADEFENDER_SANDBOX_TIMEOUT_MAX}!"
             )
             return phantom.APP_ERROR
         if (
-            self._poll_interval < METADEFENDER_SANDBOX_POLL_INTERVAL_MIN
-            or self._poll_interval > METADEFENDER_SANDBOX_POLL_INTERVAL_MAX
+            self._poll_interval < consts.METADEFENDER_SANDBOX_POLL_INTERVAL_MIN
+            or self._poll_interval > consts.METADEFENDER_SANDBOX_POLL_INTERVAL_MAX
         ):
             self.save_progress(
                 "ERROR: Poll interval must be an integer between"
-                f"{METADEFENDER_SANDBOX_POLL_INTERVAL_MIN} and {METADEFENDER_SANDBOX_POLL_INTERVAL_MAX}!"
+                f"{consts.METADEFENDER_SANDBOX_POLL_INTERVAL_MIN} and {consts.METADEFENDER_SANDBOX_POLL_INTERVAL_MAX}!"
             )
             return phantom.APP_ERROR
 
