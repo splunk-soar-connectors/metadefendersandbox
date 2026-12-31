@@ -7,7 +7,7 @@
     "logo": "logo_metadefender_sandbox.svg",
     "logo_dark": "logo_metadefender_sandbox_dark.svg",
     "product_name": "MetaDefender Sandbox",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "OPSWAT",
     "contributors": [
@@ -23,7 +23,7 @@
     "utctime_updated": "2026-07-31T17:01:15.298002Z",
     "package_name": "phantom_metadefendersandbox",
     "main_module": "metadefender_sandbox_connector.py",
-    "min_phantom_version": "6.2.1",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "fips_compliant": true,
     "latest_tested_versions": [

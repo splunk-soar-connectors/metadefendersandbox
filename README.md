@@ -4,7 +4,7 @@ Publisher: OPSWAT <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: OPSWAT <br>
 Product Name: MetaDefender Sandbox <br>
-Minimum Product Version: 6.2.1
+Minimum Product Version: 7.0.0
 
 MetaDefender Sandbox (previously known as OPSWAT Filescan Sandbox) is a unique adaptive threat analysis technology, enabling zero-day malware detection and comprehensive Indicator of Compromise (IOC) extraction
 
