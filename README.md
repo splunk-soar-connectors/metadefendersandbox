@@ -1,7 +1,7 @@
 # Metadefender Sandbox
 
 Publisher: OPSWAT <br>
-Connector Version: 2.0.0 <br>
+Connector Version: 2.1.0 <br>
 Product Vendor: OPSWAT <br>
 Product Name: MetaDefender Sandbox <br>
 Minimum Product Version: 7.0.0
