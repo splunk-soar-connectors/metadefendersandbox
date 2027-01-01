@@ -1,4 +1,4 @@
-# File: metadefender_sandbox_connector.py
+# This source file is metadefender_sandbox_connector.py.
 #
 # Copyright (c) OPSWAT, 2024-2026
 #
@@ -150,7 +150,6 @@ class MetaDefenderSandboxConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=config.get("verify_server_cert", True),
                 timeout=self._timeout,
                 **kwargs,

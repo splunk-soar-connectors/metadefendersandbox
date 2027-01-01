@@ -1,4 +1,4 @@
-# File: opswatfilescan_consts.py
+# This source file is opswatfilescan_consts.py.
 #
 # Copyright (c) OPSWAT, 2024-2026
 #
